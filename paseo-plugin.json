@@ -1,0 +1,10 @@
+{
+  "id": "sail-usage",
+  "name": "Sail Research Usage",
+  "description": "Shows Sail Research credit balance, spend, and inference tokens in Paseo's native Usage view",
+  "icon": "assets/icon.png",
+  "media": ["assets/marketplace/usage-dark.png"],
+  "requirements": {
+    "paseo": ">=0.18.2"
+  }
+}

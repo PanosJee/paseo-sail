@@ -1,0 +1,37 @@
+{
+  "name": "paseo-sail",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shows Sail Research credit balance, spend, and inference tokens in Paseo's native Usage view",
+  "license": "MIT",
+  "author": "PanosJee",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PanosJee/paseo-sail.git"
+  },
+  "homepage": "https://github.com/PanosJee/paseo-sail#readme",
+  "bugs": {
+    "url": "https://github.com/PanosJee/paseo-sail/issues"
+  },
+  "files": [
+    "paseo-plugin.json",
+    "OVERVIEW.md",
+    "OVERVIEW.*.md",
+    "index.server.ts",
+    "server/",
+    "shared/",
+    "assets/"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test server/*.test.ts",
+    "check": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@getpaseo/plugin": "0.18.2",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "zod": "^4.4.3"
+  }
+}
