@@ -2,7 +2,7 @@
   "name": "paseo-sail",
   "version": "0.1.0",
   "private": true,
-  "description": "Shows Sail Research credit balance, spend, and inference tokens in Paseo's native Usage view",
+  "description": "Shows Sail Research usage in Paseo's native Usage view, plus Sail Research and ChatGPT sidebar rows",
   "license": "MIT",
   "author": "PanosJee",
   "repository": {
@@ -17,7 +17,9 @@
     "paseo-plugin.json",
     "OVERVIEW.md",
     "OVERVIEW.*.md",
+    "index.client.tsx",
     "index.server.ts",
+    "client/",
     "server/",
     "shared/",
     "assets/"
@@ -29,7 +31,11 @@
   },
   "devDependencies": {
     "@getpaseo/plugin": "0.18.2",
+    "@tanstack/react-query": "^5.108.4",
     "@types/node": "^26.6.11",
+    "@types/react": "~19.2.0",
+    "react": "^19.1.0",
+    "react-native": "^0.81.5",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3",
     "zod": "^4.4.3"

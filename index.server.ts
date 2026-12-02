@@ -1,5 +1,8 @@
 import type { PluginServerContext } from "@getpaseo/plugin/server";
 import { sailUsageInput } from "./shared/input.js";
+import { chatGptSidebarUsage } from "./shared/chatgpt.js";
+import { sailSidebarUsage } from "./shared/sidebar.js";
+import { readChatGptSidebarUsage, readSidebarUsage } from "./server/sidebar.js";
 import { createUsageHandlers, SAIL_USAGE_SOURCE_ID } from "./server/usage.js";
 
 export default function contribute(server: PluginServerContext) {
@@ -13,6 +16,8 @@ export default function contribute(server: PluginServerContext) {
     discover: handlers.discover,
     fetch: handlers.fetch,
   });
+  server.handle(sailSidebarUsage, readSidebarUsage);
+  server.handle(chatGptSidebarUsage, readChatGptSidebarUsage);
 
   return () => {};
 }

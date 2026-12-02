@@ -1,48 +1,54 @@
-# Sail Research Usage
+# Sail Research and ChatGPT Usage
 
-Shows a Sail Research organization's credit balance, spend, and total inference
-tokens in Paseo's native Usage view, beside the other provider accounts.
+Adds Sail Research to Paseo's native Usage view and adds Sail Research and
+ChatGPT rows to the sidebar footer. Sail shows an organization's credit balance,
+spend, and total inference tokens. ChatGPT shows the rate-limit windows, credits,
+reset credits, and model access reported by the Codex login.
 
 ## How it works
 
-Paseo asks the plugin for a usage report and the plugin reads the Sail API key
-from the daemon environment or from the Sail login on the same machine. It makes
-one read-only request to the production Sail usage endpoint and maps the response
-to a balance and detail rows. No background job runs and nothing is cached on
-disk.
+Paseo asks the plugin for a usage report and the plugin reads credentials from
+the daemon host. For Sail, it uses `SAIL_API_KEY` or Sail's login under
+`~/.sail` and makes one read-only request to the production Sail usage endpoint.
+For ChatGPT, it uses Codex's ChatGPT login at `~/.codex/auth.json` (or
+`$CODEX_HOME/auth.json`) and requests ChatGPT's usage endpoint. Both responses are
+mapped to usage windows and detail rows. No background job runs and nothing is
+cached on disk.
 
 ## Setup
 
-Use one of two credential sources:
+Sail credentials, in order:
 
 1. Set `SAIL_API_KEY` in the environment that starts the Paseo daemon.
 2. Sign in with Sail on the same machine, which writes `auth.toml` and
    `config.toml` under `~/.sail` (or `$SAIL_HOME`). The stored login must target
-   `https://api.sailresearch.com` in `prod` mode; a staging or self-hosted login
-   is refused before a request is sent.
+   `https://api.sailresearch.com` in `prod` mode.
 
-The key is reread on every refresh, so rotating it does not require restarting
+ChatGPT credentials:
+
+- Sign in with Codex (`codex login`) on the same machine. Only a ChatGPT OAuth
+  login is used; API-key logins are refused.
+
+Credentials are reread on every refresh, so rotation does not require restarting
 Paseo. The plugin supports macOS, Linux, and Windows wherever the Paseo daemon
 runs, and requires Paseo 0.18.2 or newer.
 
 ## What it shows
 
-The credit balance is the organization's current balance in USD. Spend covers
-the range Sail actually returns for the request, and the card labels that range;
-Sail may shorten a thirty day request, for example to seven days for a free
-organization. The details also show inference spend, Sailbox spend, and total
-inference tokens. Negative balances stay negative, an unavailable balance is
-marked unavailable while spend and tokens remain visible, and an organization
-with no billing account is identified instead of showing zeroed figures.
+The Sail card shows the credit balance, spend for the range Sail actually
+returns, inference spend, Sailbox spend, and total inference tokens.
+
+The ChatGPT sidebar row and popover show each rate-limit window ChatGPT reports,
+its used percent, reset time, credits, reset credits, and model access. The plugin
+uses the reported window duration, so a weekly-only plan does not get an invented
+five-hour window. Paseo's built-in Codex card remains the native Usage-view card
+for that account; the plugin does not register a duplicate.
 
 ## Data and limits
 
-The plugin sends the API key in an Authorization header to
-`https://api.sailresearch.com` and receives the organization's usage summary. It
-does not send prompts, tool output, or local session data, and it does not write
-to Sail or to the login store. It reads no files beyond `auth.toml` and
-`config.toml` under the Sail home. Redirects are rejected, response bodies are
-never shown in errors, and the key is never logged.
+The plugin sends only the relevant credential to each provider and receives
+usage data. It does not send prompts, tool output, or local session data, and it
+does not write to Sail, ChatGPT, or either login store. Redirects are rejected,
+response bodies are never shown in errors, and credentials are never logged.
 
-One account is shown per daemon host. There is no organization picker, no
-per-session attribution, and no history beyond the range Sail returns.
+One account of each kind is shown per daemon host. There is no account picker.
