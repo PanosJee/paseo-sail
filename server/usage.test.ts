@@ -7,7 +7,6 @@ const summary = {
   empty: false,
   range: "7d",
   effective_range: "7d",
-  plan_limited: true,
   balance: 123456,
   period_spend: 73795.09,
   product_spend: { inference: 54321.5, sailboxes: 19473.59 },
@@ -47,7 +46,6 @@ test("maps cents to USD, keeps the returned range, and formats details", () => {
       ["Inference spend", "$543.22"],
       ["Sailbox spend", "$194.74"],
       ["Inference tokens", "2,637,290,778"],
-      ["Report range", "Limited to the last 7 days by the Sail plan"],
     ],
   );
 });

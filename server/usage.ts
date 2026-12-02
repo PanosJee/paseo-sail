@@ -21,7 +21,6 @@ const summarySchema = z.object({
   has_metronome_customer: z.boolean().optional(),
   range: z.string().optional(),
   effective_range: z.string().optional(),
-  plan_limited: z.boolean().optional(),
   balance: count.nullish(),
   balance_unavailable: z.boolean().optional(),
   period_spend: count.nullish(),
@@ -73,6 +72,18 @@ export function formatCount(value: number): string {
 
 function centsToUsd(cents: number): number {
   return cents / 100;
+}
+
+/**
+ * React Native's globals narrow AbortSignal, but this server code runs on Node,
+ * which always provides timeout(). This named cast marks that runtime guarantee.
+ */
+const AbortSignalWithTimeout = AbortSignal as unknown as {
+  timeout(ms: number): AbortSignal;
+};
+
+function timeoutSignal(milliseconds: number): AbortSignal {
+  return AbortSignalWithTimeout.timeout(milliseconds);
 }
 
 function productSpendTotal(summary: Summary): number | null {
@@ -171,14 +182,6 @@ export function mapSummary(document: unknown): UsageReport {
     });
   }
 
-  if (summary.plan_limited === true) {
-    details.push({
-      id: "plan-range",
-      label: "Report range",
-      value: `Limited to the ${period} by the Sail plan`,
-    });
-  }
-
   return { status: "available", windows: [], balances, details };
 }
 
@@ -255,7 +258,7 @@ export async function fetchUsageReport(deps: UsageDependencies = {}): Promise<Us
         Accept: "application/json",
       },
       redirect: "error",
-      signal: AbortSignal.timeout(timeoutMs),
+      signal: timeoutSignal(timeoutMs),
     });
   } catch (error) {
     const name = error instanceof Error ? error.name : "";
